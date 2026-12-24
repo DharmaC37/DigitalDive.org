@@ -1,0 +1,45 @@
+title: DigitalDive
+tagline: Independent Tech Reviews & Buying Guides
+description: >-
+  Straightforward tech reviews, hardware comparisons, and no-fluff buying guides
+  covering PC & Desk gear, Audio, and Home Tech.
+url: "https://digitaldive.org"
+baseurl: ""
+
+author:
+  name: DigitalDive Editorial
+
+permalink: /:categories/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+categories_nav:
+  - name: PC & Desk
+    slug: pc-and-desk
+  - name: Audio
+    slug: audio
+  - name: Home Tech
+    slug: home-tech
+  - name: Buying Guides
+    slug: buying-guides
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "DigitalDive Editorial"
+      affiliate: true
+
+exclude:
+  - README.md
+  - _ARTICLE_TEMPLATE.md
