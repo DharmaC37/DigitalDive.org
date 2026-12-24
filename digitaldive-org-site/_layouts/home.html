@@ -1,0 +1,115 @@
+---
+layout: default
+---
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Independent Hardware &amp; Tech Guide</span>
+      <h1>Clear specs. Direct verdicts. Zero filler.</h1>
+      <p>Practical reviews, side-by-side comparisons, and buying guides for PC setups, audio gear, and everyday home tech.</p>
+    </div>
+    <div class="hero-search">
+      <label for="article-search" class="sr-only">Search reviews and guides</label>
+      <input type="search" id="article-search" placeholder="Search gear, guides, or topics..." autocomplete="off">
+    </div>
+  </div>
+</section>
+
+<section class="container content-section">
+  <div class="filter-bar" role="tablist" aria-label="Filter articles by category">
+    <button class="filter-pill active" data-filter="all" type="button">All Articles</button>
+    {% for cat in site.categories_nav %}
+      <button class="filter-pill" data-filter="{{ cat.slug }}" type="button">{{ cat.name }}</button>
+    {% endfor %}
+  </div>
+
+  {% assign featured_post = site.posts | where: "featured", true | first %}
+  {% unless featured_post %}
+    {% assign featured_post = site.posts | first %}
+  {% endunless %}
+
+  {% if featured_post %}
+    {% assign feat_cat_slug = featured_post.category_slug | default: featured_post.categories.first | slugify %}
+    <article class="featured-card article-item"
+             data-category="{{ feat_cat_slug }}"
+             data-search="{{ featured_post.title | downcase | escape }} {{ featured_post.excerpt | strip_html | downcase | escape }} {{ featured_post.tags | join: ' ' | downcase | escape }}">
+      <div class="featured-meta">
+        <span class="badge badge-accent">Featured</span>
+        {% if featured_post.category_label %}
+          <span class="badge">{{ featured_post.category_label }}</span>
+        {% elsif featured_post.categories.first %}
+          <span class="badge">{{ featured_post.categories.first }}</span>
+        {% endif %}
+        {% if featured_post.article_type %}
+          <span class="badge badge-subtle">{{ featured_post.article_type }}</span>
+        {% endif %}
+      </div>
+
+      <div class="featured-body">
+        <div class="featured-text">
+          <h2><a href="{{ featured_post.url | relative_url }}">{{ featured_post.title }}</a></h2>
+          <p class="excerpt">{{ featured_post.summary | default: featured_post.excerpt | strip_html | truncate: 220 }}</p>
+          <div class="card-footer">
+            <span class="meta-line">
+              By {{ featured_post.author | default: site.author.name }} &middot; {{ featured_post.date | date: "%b %-d, %Y" }}
+            </span>
+            <a href="{{ featured_post.url | relative_url }}" class="read-link">Read article &rarr;</a>
+          </div>
+        </div>
+
+        {% if featured_post.score %}
+        <div class="score-tile" aria-label="Rating {{ featured_post.score }} out of 10">
+          <span class="score-value">{{ featured_post.score }}</span>
+          <span class="score-scale">/ 10</span>
+          {% if featured_post.score_label %}
+            <span class="score-label">{{ featured_post.score_label }}</span>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+  {% endif %}
+
+  <div class="section-header">
+    <h2 id="feed-heading">Latest Reviews &amp; Guides</h2>
+    <span id="results-count" class="results-count">{{ site.posts | size }} articles</span>
+  </div>
+
+  <div class="article-grid" id="article-grid">
+    {% for post in site.posts %}
+      {% assign post_cat_slug = post.category_slug | default: post.categories.first | slugify %}
+      {% assign words = post.content | number_of_words %}
+      {% assign read_mins = words | divided_by: 220 | plus: 1 %}
+      <article class="article-card article-item"
+               data-category="{{ post_cat_slug }}"
+               data-search="{{ post.title | downcase | escape }} {{ post.summary | default: post.excerpt | strip_html | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }}">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge">{{ post.category_label | default: post.categories.first }}</span>
+            {% if post.article_type %}
+              <span class="badge badge-subtle">{{ post.article_type }}</span>
+            {% endif %}
+          </div>
+          {% if post.score %}
+            <span class="score-pill">{{ post.score }}<span>/10</span></span>
+          {% endif %}
+        </div>
+
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="excerpt">{{ post.summary | default: post.excerpt | strip_html | truncate: 155 }}</p>
+
+        <div class="card-footer">
+          <span class="meta-line">{{ post.date | date: "%b %-d, %Y" }} &middot; {{ read_mins }} min read</span>
+          <a href="{{ post.url | relative_url }}" class="read-link">Read &rarr;</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div id="empty-state" class="empty-state" hidden>
+    <h3>No matching articles found</h3>
+    <p>Try clearing your search or switching back to all categories.</p>
+    <button type="button" id="reset-filters" class="btn-secondary">Show all articles</button>
+  </div>
+</section>
