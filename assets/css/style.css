@@ -65,6 +65,12 @@
   box-sizing: border-box;
 }
 
+[hidden],
+.hidden,
+.is-hidden {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   font-size: 16px;
@@ -1067,8 +1073,4 @@ img {
   .pros-cons-grid {
     grid-template-columns: 1fr;
   }
-[hidden],
-.hidden,
-.is-hidden {
-  display: none !important;
 }
